@@ -330,6 +330,16 @@ int main()
       BOOST_TEST(! q.empty());
       BOOST_TEST( q.full());
       BOOST_TEST(! q.closed());
+
+      // The next push wraps the write position back to the start.
+      BOOST_TEST_EQ(q.pull_front(), 1);
+      BOOST_TEST_EQ(q.pull_front(), 2);
+      q.push_back(4);
+      BOOST_TEST_EQ(q.size(), 2u);
+      BOOST_TEST_EQ(q.pull_front(), 3);
+      BOOST_TEST_EQ(q.size(), 1u);
+      BOOST_TEST_EQ(q.pull_front(), 4);
+      BOOST_TEST_EQ(q.size(), 0u);
   }
   {
     // empty queue push value succeeds

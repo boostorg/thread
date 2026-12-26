@@ -124,10 +124,9 @@ namespace concurrent
     {
       return capacity_-1;
     }
-    inline size_type size(lock_guard<mutex>& lk) const BOOST_NOEXCEPT
+    inline size_type size(lock_guard<mutex>& ) const BOOST_NOEXCEPT
     {
-      if (full(lk)) return capacity(lk);
-      return ((in_+capacity(lk)-out_) % capacity(lk));
+      return in_ >= out_ ? in_ - out_ : capacity_ - out_ + in_;
     }
 
     inline void throw_if_closed(unique_lock<mutex>&);
