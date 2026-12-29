@@ -85,9 +85,9 @@ The difference between strict_scoped_thread and scoped_thread is that the strict
     template <class Thread>
     void operator()(Thread& t)
     {
-      t.interrupt();
       if (t.joinable())
       {
+        t.interrupt();
         t.join();
       }
     }
